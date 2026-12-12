@@ -1,0 +1,139 @@
+{
+  "selected_model": "M2_vgg16_finetune",
+  "selection_rule": "highest validation F1 (threshold 0.5)",
+  "threshold": 0.5,
+  "positive_class": "PNEUMONIA (1)",
+  "f1_average": "binary",
+  "config": {
+    "M1_vgg16_frozen": {
+      "scaling": "imagenet",
+      "optimizer": "AdamW, lr 1e-4, weight decay 1e-4",
+      "max_epochs": 15,
+      "patience": 4,
+      "params": {
+        "total": 134268738,
+        "trainable": 119554050
+      }
+    },
+    "M2_vgg16_finetune": {
+      "scaling": "imagenet",
+      "optimizer": "AdamW, lr 1e-5 (conv block 5) / 1e-4 (classifier), weight decay 1e-4",
+      "max_epochs": 15,
+      "patience": 4,
+      "params": {
+        "total": 134268738,
+        "trainable": 126633474
+      }
+    },
+    "M3_simple_cnn": {
+      "scaling": "unit",
+      "optimizer": "AdamW, lr 1e-3, weight decay 1e-4",
+      "max_epochs": 25,
+      "patience": 6,
+      "params": {
+        "total": 1173730,
+        "trainable": 1173730
+      }
+    }
+  },
+  "runs": {
+    "M1_vgg16_frozen": {
+      "best_epoch": 3,
+      "epochs_run": 7,
+      "best_val_f1": 0.9637742207245156,
+      "train_time_min": 2.01306947072347
+    },
+    "M2_vgg16_finetune": {
+      "best_epoch": 7,
+      "epochs_run": 11,
+      "best_val_f1": 0.9801652892561984,
+      "train_time_min": 3.345932157834371
+    },
+    "M3_simple_cnn": {
+      "best_epoch": 15,
+      "epochs_run": 21,
+      "best_val_f1": 0.9714285714285714,
+      "train_time_min": 3.634391478697459
+    }
+  },
+  "validation": {
+    "M1 VGG16 frozen": {
+      "precision": 0.9862,
+      "recall": 0.9423,
+      "specificity": 0.9662,
+      "f1": 0.9638,
+      "macro_f1": 0.939,
+      "accuracy": 0.9491,
+      "roc_auc": 0.9914,
+      "n": 844
+    },
+    "M2 VGG16 fine-tuned": {
+      "precision": 0.9834,
+      "recall": 0.9769,
+      "specificity": 0.9578,
+      "f1": 0.9802,
+      "macro_f1": 0.965,
+      "accuracy": 0.9716,
+      "roc_auc": 0.9937,
+      "n": 844
+    },
+    "M3 CNN from scratch": {
+      "precision": 0.9628,
+      "recall": 0.9802,
+      "specificity": 0.903,
+      "f1": 0.9714,
+      "macro_f1": 0.9479,
+      "accuracy": 0.9585,
+      "roc_auc": 0.9872,
+      "n": 844
+    }
+  },
+  "test": {
+    "M1 VGG16 frozen": {
+      "precision": 0.9953,
+      "recall": 0.9474,
+      "specificity": 0.9871,
+      "f1": 0.9708,
+      "macro_f1": 0.9471,
+      "accuracy": 0.9577,
+      "roc_auc": 0.9959,
+      "n": 898,
+      "tn": 229,
+      "fp": 3,
+      "fn": 35,
+      "tp": 631
+    },
+    "M2 VGG16 fine-tuned": {
+      "precision": 0.9804,
+      "recall": 0.9745,
+      "specificity": 0.944,
+      "f1": 0.9774,
+      "macro_f1": 0.9567,
+      "accuracy": 0.9666,
+      "roc_auc": 0.9952,
+      "n": 898,
+      "tn": 219,
+      "fp": 13,
+      "fn": 17,
+      "tp": 649
+    },
+    "M3 CNN from scratch": {
+      "precision": 0.951,
+      "recall": 0.991,
+      "specificity": 0.8534,
+      "f1": 0.9706,
+      "macro_f1": 0.9394,
+      "accuracy": 0.9555,
+      "roc_auc": 0.9907,
+      "n": 898,
+      "tn": 198,
+      "fp": 34,
+      "fn": 6,
+      "tp": 660
+    }
+  },
+  "device": "NVIDIA GeForce RTX 5060 Ti",
+  "amp": true,
+  "batch_size": 32,
+  "seed": 42
+}

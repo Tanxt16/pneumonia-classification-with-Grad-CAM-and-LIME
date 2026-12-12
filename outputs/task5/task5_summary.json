@@ -1,0 +1,319 @@
+{
+  "model": "M2_vgg16_finetune",
+  "method": "LIME (Ribeiro et al., 2016), lime package lime_image",
+  "lime_version": "0.2.0.1",
+  "skimage_version": "0.26.0",
+  "config": {
+    "segmentation": "SLIC (skimage): n_segments=60, compactness=0.1, sigma=1, on the grayscale image",
+    "num_samples": 1000,
+    "hide_color": "superpixel mean (LIME default, hide_color=None)",
+    "kernel_width": 0.25,
+    "surrogate": "weighted ridge regression (LIME default, alpha=1)",
+    "explained_label": 1,
+    "batch_size": 64,
+    "seed": 42
+  },
+  "explained_class": "PNEUMONIA (1)",
+  "cases": [
+    {
+      "case": "C1",
+      "filename": "NORMAL2-IM-0418-0001.jpeg",
+      "outcome": "TN",
+      "p_pneumonia": 6.032647e-11
+    },
+    {
+      "case": "C2",
+      "filename": "NORMAL2-IM-0366-0001.jpeg",
+      "outcome": "TN",
+      "p_pneumonia": 0.4490906
+    },
+    {
+      "case": "C3",
+      "filename": "person1946_bacteria_4875.jpeg",
+      "outcome": "TP",
+      "p_pneumonia": 1.0
+    },
+    {
+      "case": "C4",
+      "filename": "person1022_virus_1712.jpeg",
+      "outcome": "TP",
+      "p_pneumonia": 0.55802596
+    },
+    {
+      "case": "C5",
+      "filename": "NORMAL2-IM-0741-0001.jpeg",
+      "outcome": "FP",
+      "p_pneumonia": 0.99993896
+    },
+    {
+      "case": "C6",
+      "filename": "IM-0085-0001.jpeg",
+      "outcome": "FP",
+      "p_pneumonia": 0.51488817
+    },
+    {
+      "case": "C7",
+      "filename": "person498_bacteria_2100.jpeg",
+      "outcome": "FN",
+      "p_pneumonia": 0.029958116
+    },
+    {
+      "case": "C8",
+      "filename": "person1476_virus_2560.jpeg",
+      "outcome": "FN",
+      "p_pneumonia": 0.47651878
+    }
+  ],
+  "per_case": [
+    {
+      "case": "C1",
+      "n_superpixels": 57,
+      "r2": 0.6120866886995016,
+      "local_pred": -1.1313357324621771,
+      "seconds": 4.2789716720581055
+    },
+    {
+      "case": "C2",
+      "n_superpixels": 58,
+      "r2": 0.2784514110357359,
+      "local_pred": 0.663397255093601,
+      "seconds": 4.1108012199401855
+    },
+    {
+      "case": "C3",
+      "n_superpixels": 58,
+      "r2": 0.053741465213257844,
+      "local_pred": 1.0000000088962373,
+      "seconds": 4.1173131465911865
+    },
+    {
+      "case": "C4",
+      "n_superpixels": 61,
+      "r2": 0.23398152140524053,
+      "local_pred": 0.7930268402069623,
+      "seconds": 4.094503164291382
+    },
+    {
+      "case": "C5",
+      "n_superpixels": 57,
+      "r2": 0.08043367557250491,
+      "local_pred": 0.9922879087628369,
+      "seconds": 4.0284037590026855
+    },
+    {
+      "case": "C6",
+      "n_superpixels": 61,
+      "r2": 0.23178797870388412,
+      "local_pred": 0.7703993781803035,
+      "seconds": 4.085942029953003
+    },
+    {
+      "case": "C7",
+      "n_superpixels": 61,
+      "r2": 0.29017587646556653,
+      "local_pred": 0.5930868936636184,
+      "seconds": 4.0600621700286865
+    },
+    {
+      "case": "C8",
+      "n_superpixels": 59,
+      "r2": 0.17211437836387766,
+      "local_pred": 0.8879875917415216,
+      "seconds": 4.064141750335693
+    }
+  ],
+  "stability_mean": {
+    "spearman_vs_seed42": 0.5138284073564497,
+    "top5_jaccard_vs_seed42": 0.1583994708994709,
+    "same_top1": 0.16666666666666666
+  },
+  "agreement_cases": [
+    {
+      "case": "C1",
+      "outcome": "TN",
+      "p_pneumonia": 0.0,
+      "spearman_gradcam_vs_lime": 0.4641,
+      "top5_jaccard": 0.1111,
+      "same_top1_superpixel": 1,
+      "gradcam_border_share": 0.7305,
+      "lime_border_share": 0.696,
+      "gradcam_corner_share": 0.0103,
+      "lime_corner_share": 0.0168,
+      "gradcam_central_share": 0.0481,
+      "lime_central_share": 0.1341,
+      "lime_top1_in_border": 1
+    },
+    {
+      "case": "C2",
+      "outcome": "TN",
+      "p_pneumonia": 0.4491,
+      "spearman_gradcam_vs_lime": 0.3092,
+      "top5_jaccard": 0.25,
+      "same_top1_superpixel": 0,
+      "gradcam_border_share": 0.5264,
+      "lime_border_share": 0.5671,
+      "gradcam_corner_share": 0.0352,
+      "lime_corner_share": 0.0535,
+      "gradcam_central_share": 0.3344,
+      "lime_central_share": 0.2719,
+      "lime_top1_in_border": 1
+    },
+    {
+      "case": "C3",
+      "outcome": "TP",
+      "p_pneumonia": 1.0,
+      "spearman_gradcam_vs_lime": 0.0672,
+      "top5_jaccard": 0.0,
+      "same_top1_superpixel": 0,
+      "gradcam_border_share": 0.4676,
+      "lime_border_share": 0.4032,
+      "gradcam_corner_share": 0.1333,
+      "lime_corner_share": 0.0274,
+      "gradcam_central_share": 0.3791,
+      "lime_central_share": 0.4181,
+      "lime_top1_in_border": 0
+    },
+    {
+      "case": "C4",
+      "outcome": "TP",
+      "p_pneumonia": 0.558,
+      "spearman_gradcam_vs_lime": 0.1611,
+      "top5_jaccard": 0.1111,
+      "same_top1_superpixel": 0,
+      "gradcam_border_share": 0.4897,
+      "lime_border_share": 0.5523,
+      "gradcam_corner_share": 0.0723,
+      "lime_corner_share": 0.0349,
+      "gradcam_central_share": 0.384,
+      "lime_central_share": 0.2574,
+      "lime_top1_in_border": 1
+    },
+    {
+      "case": "C5",
+      "outcome": "FP",
+      "p_pneumonia": 0.9999,
+      "spearman_gradcam_vs_lime": -0.0159,
+      "top5_jaccard": 0.0,
+      "same_top1_superpixel": 0,
+      "gradcam_border_share": 0.4353,
+      "lime_border_share": 0.4391,
+      "gradcam_corner_share": 0.0924,
+      "lime_corner_share": 0.1174,
+      "gradcam_central_share": 0.4522,
+      "lime_central_share": 0.3992,
+      "lime_top1_in_border": 0
+    },
+    {
+      "case": "C6",
+      "outcome": "FP",
+      "p_pneumonia": 0.5149,
+      "spearman_gradcam_vs_lime": 0.1247,
+      "top5_jaccard": 0.1111,
+      "same_top1_superpixel": 0,
+      "gradcam_border_share": 0.4692,
+      "lime_border_share": 0.544,
+      "gradcam_corner_share": 0.1787,
+      "lime_corner_share": 0.2031,
+      "gradcam_central_share": 0.3981,
+      "lime_central_share": 0.2948,
+      "lime_top1_in_border": 0
+    },
+    {
+      "case": "C7",
+      "outcome": "FN",
+      "p_pneumonia": 0.03,
+      "spearman_gradcam_vs_lime": 0.079,
+      "top5_jaccard": 0.0,
+      "same_top1_superpixel": 0,
+      "gradcam_border_share": 0.498,
+      "lime_border_share": 0.3341,
+      "gradcam_corner_share": 0.0184,
+      "lime_corner_share": 0.2242,
+      "gradcam_central_share": 0.3594,
+      "lime_central_share": 0.3987,
+      "lime_top1_in_border": 1
+    },
+    {
+      "case": "C8",
+      "outcome": "FN",
+      "p_pneumonia": 0.4765,
+      "spearman_gradcam_vs_lime": 0.2896,
+      "top5_jaccard": 0.1111,
+      "same_top1_superpixel": 0,
+      "gradcam_border_share": 0.52,
+      "lime_border_share": 0.4995,
+      "gradcam_corner_share": 0.0331,
+      "lime_corner_share": 0.0728,
+      "gradcam_central_share": 0.3275,
+      "lime_central_share": 0.2914,
+      "lime_top1_in_border": 1
+    }
+  ],
+  "subset_region_shares": [
+    {
+      "region": "border band (outer 10 %)",
+      "area_share": 0.3543,
+      "LIME_TN": 0.5792,
+      "GradCAM_TN": 0.5836,
+      "LIME_TP": 0.2919,
+      "GradCAM_TP": 0.4238,
+      "LIME_FP": 0.4355,
+      "GradCAM_FP": 0.4447,
+      "LIME_FN": 0.5549,
+      "GradCAM_FN": 0.4886,
+      "LIME_all": 0.4654,
+      "GradCAM_all": 0.4852
+    },
+    {
+      "region": "top-left corner (marker area)",
+      "area_share": 0.0491,
+      "LIME_TN": 0.0668,
+      "GradCAM_TN": 0.0682,
+      "LIME_TP": 0.0402,
+      "GradCAM_TP": 0.0835,
+      "LIME_FP": 0.0486,
+      "GradCAM_FP": 0.0666,
+      "LIME_FN": 0.1183,
+      "GradCAM_FN": 0.0477,
+      "LIME_all": 0.0685,
+      "GradCAM_all": 0.0665
+    },
+    {
+      "region": "central box (lung fields approx.)",
+      "area_share": 0.4913,
+      "LIME_TN": 0.2572,
+      "GradCAM_TN": 0.2745,
+      "LIME_TP": 0.2964,
+      "GradCAM_TP": 0.4565,
+      "LIME_FP": 0.3536,
+      "GradCAM_FP": 0.4393,
+      "LIME_FN": 0.2905,
+      "GradCAM_FN": 0.3866,
+      "LIME_all": 0.2994,
+      "GradCAM_all": 0.3892
+    },
+    {
+      "region": "lower 20 % (diaphragm / abdomen)",
+      "area_share": 0.2009,
+      "LIME_TN": 0.2905,
+      "GradCAM_TN": 0.1935,
+      "LIME_TP": 0.1639,
+      "GradCAM_TP": 0.2232,
+      "LIME_FP": 0.2016,
+      "GradCAM_FP": 0.2113,
+      "LIME_FN": 0.2283,
+      "GradCAM_FN": 0.2527,
+      "LIME_all": 0.2211,
+      "GradCAM_all": 0.2202
+    }
+  ],
+  "subset_mean_spearman": 0.14764360269246463,
+  "timing": {
+    "gradcam_s_per_image": 0.019821226596832275,
+    "lime_s_per_image": 4.105017364025116,
+    "lime_model_calls_per_image": 1000,
+    "gradcam_model_calls_per_image": "1 forward + 1 backward",
+    "device": "NVIDIA GeForce RTX 5060 Ti"
+  },
+  "seed": 42
+}

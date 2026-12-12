@@ -1,0 +1,71 @@
+{
+  "dataset": "Kaggle paultimothymooney/chest-xray-pneumonia",
+  "data_root": "C:\\Users\\user\\Downloads\\UM Master Material\\WQF7009 EXPLAINABLE ARTIFICIAL INTELLIGENCE (XAI)\\Assignment 3\\chest_xray",
+  "images_found": 5856,
+  "images_excluded": 32,
+  "exclusion_reasons": {
+    "exact duplicate (kept first copy)": 32
+  },
+  "unique_images_used": 5824,
+  "split_method": "StratifiedGroupKFold(n_splits=20, shuffle=True, random_state=42) on patient_id; folds 0-2 test, 3-5 val, rest train",
+  "split_counts": {
+    "train": {
+      "NORMAL": 1110,
+      "PNEUMONIA": 2972
+    },
+    "val": {
+      "NORMAL": 237,
+      "PNEUMONIA": 607
+    },
+    "test": {
+      "NORMAL": 232,
+      "PNEUMONIA": 666
+    }
+  },
+  "image_size": 224,
+  "normalisation": {
+    "imagenet": {
+      "mean": [
+        0.485,
+        0.456,
+        0.406
+      ],
+      "std": [
+        0.229,
+        0.224,
+        0.225
+      ]
+    },
+    "unit": "x / 255"
+  },
+  "augmentation": "RandomAffine(degrees=10, translate=(0.05,0.05), scale=(0.9,1.1), fill=0); train only; no flips",
+  "batch_size": 32,
+  "seed": 42,
+  "class_weight": {
+    "0": 1.8387387387387388,
+    "1": 0.6867429340511441
+  },
+  "environment": {
+    "python": "3.12.9",
+    "torch": "2.8.0.dev20250420+cu128",
+    "torchvision": "0.22.0.dev20250421+cu128",
+    "cuda_available": true,
+    "cuda_version": "12.8",
+    "gpu": "NVIDIA GeForce RTX 5060 Ti",
+    "numpy": "2.1.1",
+    "pandas": "2.2.3",
+    "scikit-learn": "1.6.1",
+    "pillow": "11.1.0",
+    "os": "Windows-11-10.0.26300-SP0"
+  },
+  "saved_files": [
+    "cxr_224_uint8.npz",
+    "fig1_class_examples.png",
+    "figA1_class_balance.png",
+    "figA2_augmentation.png",
+    "split_manifest.csv",
+    "table1_split.csv",
+    "task1_counts_supplied_folders.csv",
+    "task1_exclusions.csv"
+  ]
+}

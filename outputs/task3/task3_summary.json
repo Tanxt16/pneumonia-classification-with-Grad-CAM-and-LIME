@@ -1,0 +1,182 @@
+{
+  "model": "M2_vgg16_finetune",
+  "checkpoint": "outputs\\task2\\M2_vgg16_finetune.pt",
+  "method": "Grad-CAM (Selvaraju et al., 2017), implemented with PyTorch hooks",
+  "target_layer": "features[29] (ReLU after conv5_3, 14x14x512)",
+  "explained_class": "PNEUMONIA (1); NORMAL (0) shown as supplementary",
+  "preprocessing": "grayscale 224x224 -> 3 channels -> ImageNet mean/std (same as training)",
+  "heatmap": "ReLU(sum_k alpha_k A_k), bilinear upsampling 14x14 -> 224x224, per-image min-max to [0,1], jet overlay alpha 0.45",
+  "precision": "float32 (no autocast)",
+  "case_selection": "per outcome (TN/TP/FP/FN): most confident + closest to P=0.5, distinct patients",
+  "cases": [
+    {
+      "case": "C1",
+      "filename": "NORMAL2-IM-0418-0001.jpeg",
+      "true_label": "NORMAL",
+      "pred_label": "NORMAL",
+      "p_pneumonia": 0.0,
+      "outcome": "TN",
+      "selection": "TN confident",
+      "patient_id": "NORMAL2-IM-0418",
+      "test_index": 198
+    },
+    {
+      "case": "C2",
+      "filename": "NORMAL2-IM-0366-0001.jpeg",
+      "true_label": "NORMAL",
+      "pred_label": "NORMAL",
+      "p_pneumonia": 0.4491,
+      "outcome": "TN",
+      "selection": "TN borderline",
+      "patient_id": "NORMAL2-IM-0366",
+      "test_index": 25
+    },
+    {
+      "case": "C3",
+      "filename": "person1946_bacteria_4875.jpeg",
+      "true_label": "PNEUMONIA",
+      "pred_label": "PNEUMONIA",
+      "p_pneumonia": 1.0,
+      "outcome": "TP",
+      "selection": "TP confident",
+      "patient_id": "person1946",
+      "test_index": 897
+    },
+    {
+      "case": "C4",
+      "filename": "person1022_virus_1712.jpeg",
+      "true_label": "PNEUMONIA",
+      "pred_label": "PNEUMONIA",
+      "p_pneumonia": 0.558,
+      "outcome": "TP",
+      "selection": "TP borderline",
+      "patient_id": "person1022",
+      "test_index": 313
+    },
+    {
+      "case": "C5",
+      "filename": "NORMAL2-IM-0741-0001.jpeg",
+      "true_label": "NORMAL",
+      "pred_label": "PNEUMONIA",
+      "p_pneumonia": 0.9999,
+      "outcome": "FP",
+      "selection": "FP confident",
+      "patient_id": "NORMAL2-IM-0741",
+      "test_index": 228
+    },
+    {
+      "case": "C6",
+      "filename": "IM-0085-0001.jpeg",
+      "true_label": "NORMAL",
+      "pred_label": "PNEUMONIA",
+      "p_pneumonia": 0.5149,
+      "outcome": "FP",
+      "selection": "FP borderline",
+      "patient_id": "IM-0085",
+      "test_index": 3
+    },
+    {
+      "case": "C7",
+      "filename": "person498_bacteria_2100.jpeg",
+      "true_label": "PNEUMONIA",
+      "pred_label": "NORMAL",
+      "p_pneumonia": 0.03,
+      "outcome": "FN",
+      "selection": "FN confident",
+      "patient_id": "person498",
+      "test_index": 722
+    },
+    {
+      "case": "C8",
+      "filename": "person1476_virus_2560.jpeg",
+      "true_label": "PNEUMONIA",
+      "pred_label": "NORMAL",
+      "p_pneumonia": 0.4765,
+      "outcome": "FN",
+      "selection": "FN borderline",
+      "patient_id": "person1476",
+      "test_index": 467
+    }
+  ],
+  "outcome_counts": {
+    "TP": 649,
+    "TN": 219,
+    "FN": 17,
+    "FP": 13
+  },
+  "border_peak_share_%": 77.50556792873051,
+  "region_stats": [
+    {
+      "region": "border band (outer 10 %)",
+      "area_share": 0.3543,
+      "mean_share_TN": 0.6046000123023987,
+      "mean_share_TP": 0.45210000872612,
+      "mean_share_FP": 0.44620001316070557,
+      "mean_share_FN": 0.47119998931884766,
+      "mean_share_all": 0.4896000027656555
+    },
+    {
+      "region": "top-left corner (marker area)",
+      "area_share": 0.0491,
+      "mean_share_TN": 0.04179999977350235,
+      "mean_share_TP": 0.08020000159740448,
+      "mean_share_FP": 0.07760000228881836,
+      "mean_share_FN": 0.03849999979138374,
+      "mean_share_all": 0.07000000029802322
+    },
+    {
+      "region": "central box (lung fields approx.)",
+      "area_share": 0.4913,
+      "mean_share_TN": 0.2533000111579895,
+      "mean_share_TP": 0.42340001463890076,
+      "mean_share_FP": 0.4399000108242035,
+      "mean_share_FN": 0.40630000829696655,
+      "mean_share_all": 0.38179999589920044
+    },
+    {
+      "region": "lower 20 % (diaphragm / abdomen)",
+      "area_share": 0.2009,
+      "mean_share_TN": 0.22360000014305115,
+      "mean_share_TP": 0.20640000700950623,
+      "mean_share_FP": 0.19939999282360077,
+      "mean_share_FN": 0.24320000410079956,
+      "mean_share_all": 0.21119999885559082
+    }
+  ],
+  "deletion_test": [
+    {
+      "pixels_removed": "5 %",
+      "n_images": 662,
+      "mean_P_original": 0.989300012588501,
+      "mean_P_after_GradCAM_top_removed": 0.9847999811172485,
+      "mean_P_after_random_removed": 1.0,
+      "mean_drop_GradCAM": 0.0044999998062849045,
+      "mean_drop_random": -0.010700000450015068,
+      "flipped_to_NORMAL_GradCAM_%": 1.0574,
+      "flipped_to_NORMAL_random_%": 0.0
+    },
+    {
+      "pixels_removed": "10 %",
+      "n_images": 662,
+      "mean_P_original": 0.989300012588501,
+      "mean_P_after_GradCAM_top_removed": 0.9879000186920166,
+      "mean_P_after_random_removed": 1.0,
+      "mean_drop_GradCAM": 0.00139999995008111,
+      "mean_drop_random": -0.010700000450015068,
+      "flipped_to_NORMAL_GradCAM_%": 0.9063,
+      "flipped_to_NORMAL_random_%": 0.0
+    },
+    {
+      "pixels_removed": "20 %",
+      "n_images": 662,
+      "mean_P_original": 0.989300012588501,
+      "mean_P_after_GradCAM_top_removed": 0.9943000078201294,
+      "mean_P_after_random_removed": 1.0,
+      "mean_drop_GradCAM": -0.004999999888241291,
+      "mean_drop_random": -0.010700000450015068,
+      "flipped_to_NORMAL_GradCAM_%": 0.1511,
+      "flipped_to_NORMAL_random_%": 0.0
+    }
+  ],
+  "seed": 42
+}

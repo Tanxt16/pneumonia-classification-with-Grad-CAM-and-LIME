@@ -1,0 +1,9 @@
+case,filename,true_label,pred_label,p_pneumonia,outcome,selection,patient_id,test_index
+C1,NORMAL2-IM-0418-0001.jpeg,NORMAL,NORMAL,6.032647e-11,TN,TN confident,NORMAL2-IM-0418,198
+C2,NORMAL2-IM-0366-0001.jpeg,NORMAL,NORMAL,0.4490906,TN,TN borderline,NORMAL2-IM-0366,25
+C3,person1946_bacteria_4875.jpeg,PNEUMONIA,PNEUMONIA,1.0,TP,TP confident,person1946,897
+C4,person1022_virus_1712.jpeg,PNEUMONIA,PNEUMONIA,0.55802596,TP,TP borderline,person1022,313
+C5,NORMAL2-IM-0741-0001.jpeg,NORMAL,PNEUMONIA,0.99993896,FP,FP confident,NORMAL2-IM-0741,228
+C6,IM-0085-0001.jpeg,NORMAL,PNEUMONIA,0.51488817,FP,FP borderline,IM-0085,3
+C7,person498_bacteria_2100.jpeg,PNEUMONIA,NORMAL,0.029958116,FN,FN confident,person498,722
+C8,person1476_virus_2560.jpeg,PNEUMONIA,NORMAL,0.47651878,FN,FN borderline,person1476,467
