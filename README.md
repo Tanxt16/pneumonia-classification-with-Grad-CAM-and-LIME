@@ -1,6 +1,6 @@
 # Explainable AI for Pneumonia Detection in Pediatric Chest X-Rays
 
-**WQF7009 Explainable Artificial Intelligence, Assignment 3 (Universiti Malaya)**
+**WQF7009 Explainable Artificial Intelligence, Assignment 3**
 
 This project trains three image classifiers to tell **NORMAL** from **PNEUMONIA** chest X-rays. It then uses two XAI methods,
 **Grad-CAM** and **LIME**, to check whether the best model's decision logic is clinically reasonable enough to deploy in a hospital.
